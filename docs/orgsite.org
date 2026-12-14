@@ -1,0 +1,7 @@
+#+TITLE: cl-cc-parse
+#+DESCRIPTION: cl-cc-parse documentation
+#+SITE_URL: https://nerima-lisp.github.io/cl-cc-parse/
+#+REPO_URL: https://github.com/nerima-lisp/cl-cc-parse
+
+- [[file:src/index.org][Home]]
+- [[file:src/reference/glossary.org][Glossary]]

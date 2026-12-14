@@ -17,7 +17,7 @@
       flake = false;
     };
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     cl-nix-forge = {
@@ -53,7 +53,10 @@
     }:
     let
       lib = nixpkgs.lib;
-      systems = [ "x86_64-linux" ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
     in
     cl-nix-forge.lib.${builtins.head systems}.mkPackageFlake {
       inherit self nixpkgs systems;
@@ -69,9 +72,10 @@
         platforms = lib.platforms.unix;
       };
 
-      # No `docs` attribute: this repository has no documentation site, so the
-      # preset's default `docs = null` omits the docs package and its check
-      # entirely. The glossary under docs/src is feature-lint input only.
+      docs = {
+        root = ./docs;
+        orgsite = orgsite;
+      };
 
       # Built derivations provide FASLs; raw input paths cannot accept writes.
       lispDependencies = ctx: [

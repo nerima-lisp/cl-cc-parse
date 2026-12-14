@@ -1,0 +1,23 @@
+#+TITLE: cl-cc-parse
+The reader, lexer and AST lowering for the [[https://github.com/nerima-lisp/cl-cc][cl-cc]] Common Lisp compiler, source text and s-expressions in, =cl-cc-ast= nodes out.
+
+Depends on [[https://github.com/nerima-lisp/cl-cc-ast][=cl-cc-ast=]], [[https://github.com/nerima-lisp/cl-cc-bootstrap][=cl-cc-bootstrap=]], and [[https://github.com/nerima-lisp/cl-parser-kit][=cl-parser-kit=]].
+
+* Why this one mattered
+It was the last of four dependencies keeping [[https://github.com/nerima-lisp/cl-cc-php][=cl-cc-php=]] and [[https://github.com/nerima-lisp/cl-cc-javascript][=cl-cc-javascript=]] tied to cl-cc as a whole. Both declare =(cl-cc-ast cl-cc-bootstrap cl-cc-parse cl-cc-vm)=, and every one but this had already been extracted, so both still took cl-cc as a flake input, and cl-cc taking them back would have been a cycle.
+
+With this out, neither backend depends on cl-cc, and cl-cc can take both as inputs while keeping =:language :php= and =:language :javascript= exactly as they are.
+
+* Usage
+#+begin_src lisp
+(asdf:load-system "cl-cc-parse")
+#+end_src
+
+* Development
+#+begin_src sh
+nix develop
+nix flake check
+#+end_src
+
+* License
+MIT

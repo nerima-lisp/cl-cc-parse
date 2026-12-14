@@ -1,4 +1,4 @@
-(asdf:defsystem :cl-cc-parse
+(asdf:defsystem "cl-cc-parse"
   :description "CL-CC Parse subsystem: CST, reader, grammar, and lowering"
   :author "takeokunn <bararararatty@gmail.com>"
   :maintainer "takeokunn <bararararatty@gmail.com>"
