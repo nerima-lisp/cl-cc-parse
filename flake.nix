@@ -25,9 +25,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.orgsite.follows = "orgsite";
     };
-    # Followed by cl-nix-forge for its docs support. This repository has no
-    # documentation site, but keeping orgsite as a top-level input keeps the
-    # lock file to one orgsite revision.
+    # cl-nix-forge follows orgsite to build this repository’s documentation site.
+    # A top-level input keeps the lock file to one orgsite revision.
     orgsite = {
       url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
